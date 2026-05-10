@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 1 Test — Alphabet & Basics</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<div class="container">
+    <div class="top-bar"><a href="index.html" class="logo">← Back</a><button class="lang-selector" onclick="window.location.href='../../choose.html'">🌐 Language</button></div>
+    <div class="content-card">
+        <h1>📝 Section 1 Test (10 questions)</h1>
+        <div id="quiz"></div>
+        <button class="btn btn-primary" id="submitBtn" style="margin-top: 20px;">Submit</button>
+        <div id="result" class="result-box" style="display: none;"></div>
+    </div>
+</div>
+<script>
+    const questions = [
+        { text: "Which vowel sounds like /ɛ/ (bed)?", options: ["Ɛ", "ⱺ", "Ʌ", "ᗑ"], correct: "Ɛ" },
+        { text: "What does 'ꟿƜ' mean?", options: ["water", "thing", "person", "hello"], correct: "person" },
+        { text: "How do you say 'Yes'?", options: ["Ɉᗑꟻ", "ᗑꝚ", "ꟿƜ", "ⱰɅꝰ"], correct: "ᗑꝚ" },
+        { text: "Which consonant sounds like /ʃ/ (ship)?", options: ["ꓘ", "Ⅎ", "Ɯ", "⅋"], correct: "Ɯ" },
+        { text: "What is 'ꟿꝚ'?", options: ["fire", "water", "earth", "sky"], correct: "water" },
+        { text: "Translate: Ɛ ↀꞀᴚꝰ ꟿꝚ", options: ["I see water", "I want water", "I drink water", "I have water"], correct: "I want water" },
+        { text: "Which symbol means 'person'?", options: ["ꟿꓘ", "ꟿꝚ", "ꟿƜ", "ꟿꞂ"], correct: "ꟿƜ" },
+        { text: "Number 5 in Interhindgalian?", options: ["ℲꝚ", "⅁", "Ⅎᗑꟿ", "ᗑ⅁"], correct: "Ⅎᗑꟿ" },
+        { text: "How to say 'Hello'?", options: ["Ɛ ꟿƜ", "ꟿƜ Ɉꟻꟿ", "ᗑꝚ", "Ɛᴚ ꟻꟿ"], correct: "ꟿƜ Ɉꟻꟿ" },
+        { text: "Which is the symbol for /g/ (go)?", options: ["Ꞁ", "Ꝺ", "Ꝛ", "Ȝ"], correct: "Ꞁ" }
+    ];
+    let answers = new Array(10).fill(null);
+    function renderQuiz() {
+        const container = document.getElementById('quiz');
+        container.innerHTML = '';
+        questions.forEach((q, idx) => {
+            const div = document.createElement('div');
+            div.style.marginBottom = '25px';
+            div.innerHTML = `<p><strong>${idx+1}. ${q.text}</strong></p>`;
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.textContent = opt;
+                btn.className = 'quiz-option';
+                btn.style.margin = '5px';
+                btn.onclick = () => selectAnswer(idx, opt, btn);
+                if (answers[idx] === opt) btn.classList.add('selected');
+                div.appendChild(btn);
+            });
+            container.appendChild(div);
+        });
+    }
+    function selectAnswer(qIdx, opt, btn) {
+        answers[qIdx] = opt;
+        const parent = btn.parentElement;
+        Array.from(parent.querySelectorAll('.quiz-option')).forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+    }
+    document.getElementById('submitBtn').onclick = () => {
+        let score = 0;
+        questions.forEach((q, i) => { if (answers[i] === q.correct) score++; });
+        const passed = score >= 7;
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+        if (passed) {
+            localStorage.setItem('section1_completed', 'true');
+            resultDiv.innerHTML = `<strong>✅ ${score}/10 passed!</strong><br><a href="../index.html" class="btn btn-primary">Continue to Section 2 →</a>`;
+        } else {
+            resultDiv.innerHTML = `<strong>❌ ${score}/10. Need 7. Try again.</strong><br><button class="btn btn-secondary" onclick="location.reload()">Retake Test</button>`;
+        }
+    };
+    renderQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interhindgalian — Bridge Language</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <a href="index.html" class="logo">🏺 Interhindgalian</a>
+        <button class="lang-selector" onclick="window.location.href='choose.html'">🌐 <span data-t="choose_language">Interface language</span></button>
+    </div>
+
+    <div class="hero">
+        <h1 data-t="site_title">Interhindgalian — Bridge Language</h1>
+        <p>8 languages · 1 unified system · T‑script · Cyrillic · Tones</p>
+        <a href="learn/index.html" class="btn btn-primary" id="startBtn" data-t="start">START</a>
+    </div>
+
+    <div class="grid-3">
+        <div class="card">
+            <h3>📖 ① <span data-t="sections.sec1">Alphabet & Basics</span></h3>
+            <p>23 letters · Pronunciation · Writing T‑script</p>
+        </div>
+        <div class="card">
+            <h3>🔤 ② <span data-t="sections.sec2">Verbs & Nouns</span></h3>
+            <p>15 verbs · 15 nouns · Core vocabulary</p>
+        </div>
+        <div class="card">
+            <h3>🌍 ③ <span data-t="sections.sec3">Sentences & Culture</span></h3>
+            <p>SVO · Questions · Negation · Talkbook</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>✦ Interhindgalian — the bridge across 8 languages ✦</p>
+</footer>
+
+<!-- YouTube Modal -->
+<div id="youtubeModal" class="modal" style="display: none;">
+    <div class="modal-card">
+        <span class="modal-close" onclick="closeModal()">✕</span>
+        <h3>📺 Our YouTube</h3>
+        <p style="margin: 15px 0;">
+            <a href="https://www.youtube.com/@hindgalian" target="_blank" style="color: #b8956a;">
+                https://www.youtube.com/@hindgalian
+            </a>
+        </p>
+        <button class="btn btn-secondary" onclick="dontShowAgain()">Don't show again</button>
+    </div>
+</div>
+
+<script src="js/lang.js"></script>
+<script>
+    // Modal logic
+    const modal = document.getElementById('youtubeModal');
+    const dontShow = localStorage.getItem('hideYouTubeModal');
+
+    if (!dontShow) {
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        modal.style.display = 'none';
+    }
+
+    function dontShowAgain() {
+        localStorage.setItem('hideYouTubeModal', 'true');
+        modal.style.display = 'none';
+    }
+</script>
+
+</body>
+</html>

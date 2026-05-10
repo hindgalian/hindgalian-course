@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 10 — Review & first phrases</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<div class="container">
+    <div class="top-bar"><a href="index.html" class="logo">← Back</a><button class="lang-selector" onclick="window.location.href='../../choose.html'">🌐 Language</button></div>
+    <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+    <div class="content-card">
+        <h1>🎯 Lesson 10: Review & first phrases</h1>
+        <p>Try to read: <strong>Ɛ ↀꞀᴚꝰ ꟿꝚ</strong> (I want water)<br>
+        <strong>ꟿƜ Ɉꟻꟿ</strong> (Hello)<br>
+        <strong>ᗑꝚ / Ɉᗑꟻ</strong> (Yes/No)</p>
+        <div class="quiz-option" onclick="checkAnswer(this, 'I want water')">What does "Ɛ ↀꞀᴚꝰ ꟿꝚ" mean?</div>
+        <div class="quiz-option" onclick="checkAnswer(this, 'Hello')">What does "ꟿƜ Ɉꟻꟿ" mean?</div>
+        <div class="quiz-option" onclick="checkAnswer(this, 'Yes')">What does "ᗑꝚ" mean?</div>
+        <div id="quiz-feedback"></div>
+    </div>
+    <div class="lesson-nav"><a href="lesson-9.html" class="btn btn-secondary">← Previous</a><a href="test.html" class="btn btn-primary" id="nextBtn" style="pointer-events:none;opacity:0.5">Take Test →</a></div>
+</div>
+<script>let a=0,t=3,done=localStorage.getItem('lesson1_10')==='true';if(done){document.getElementById('nextBtn').style.pointerEvents='auto';document.getElementById('nextBtn').style.opacity='1';}
+function checkAnswer(el,ex){if(done)return; if(el.innerText.includes(ex)){a++;el.style.background="#b8956a20";el.onclick=null;el.style.pointerEvents='none';document.getElementById('quiz-feedback').innerText=`✓ (${a}/${t})`;if(a===t){localStorage.setItem('lesson1_10','true');document.getElementById('nextBtn').style.pointerEvents='auto';document.getElementById('nextBtn').style.opacity='1';}}else document.getElementById('quiz-feedback').innerText="✗ try again";}</script>
+</body>
+</html>

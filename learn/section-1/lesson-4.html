@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Lesson 4 — Stroke order & writing</title><link rel="stylesheet" href="../../css/style.css"></head>
+<body>
+<div class="container">
+    <div class="top-bar"><a href="index.html" class="logo">← Back</a><button class="lang-selector" onclick="window.location.href='../../choose.html'">🌐 Language</button></div>
+    <div class="progress-bar"><div class="progress-fill" style="width: 40%;"></div></div>
+    <div class="content-card">
+        <h1>✍️ Lesson 4: Stroke order & writing T‑script</h1>
+        <p>Most symbols start at the top-left and move down or right. Example: Ɛ is drawn like "E" but rounded. ⱺ is a circle with a vertical line. Practice tracing.</p>
+        <div class="quiz-option" onclick="checkAnswer(this, 'top-left')">Where does the stroke usually start?</div>
+        <div class="quiz-option" onclick="checkAnswer(this, 'circle with line')">Which description matches ⱺ?</div>
+        <div class="quiz-option" onclick="checkAnswer(this, 'rounded E')">Which description matches Ɛ?</div>
+        <div id="quiz-feedback"></div>
+    </div>
+    <div class="lesson-nav"><a href="lesson-3.html" class="btn btn-secondary">← Previous</a><a href="lesson-5.html" class="btn btn-primary" id="nextBtn" style="pointer-events:none;opacity:0.5">Next →</a></div>
+</div>
+<script>let a=0,t=3,done=localStorage.getItem('lesson1_4')==='true';if(done){document.getElementById('nextBtn').style.pointerEvents='auto';document.getElementById('nextBtn').style.opacity='1';}
+function checkAnswer(el,ex){if(done)return; if(el.innerText.includes(ex)){a++;el.style.background="#b8956a20";el.onclick=null;el.style.pointerEvents='none';document.getElementById('quiz-feedback').innerText=`✓ (${a}/${t})`;if(a===t){localStorage.setItem('lesson1_4','true');document.getElementById('nextBtn').style.pointerEvents='auto';document.getElementById('nextBtn').style.opacity='1';}}else document.getElementById('quiz-feedback').innerText="✗ try again";}</script>
+</body>
+</html>

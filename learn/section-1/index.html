@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 1 — Alphabet & Basics</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <a href="../index.html" class="logo">🏺 Interhindgalian</a>
+        <button class="lang-selector" onclick="window.location.href='../../choose.html'">🌐 <span data-t="choose_language">Interface language</span></button>
+    </div>
+
+    <div class="hero" style="padding: 30px 20px;">
+        <h1>① <span data-t="sections.sec1">Alphabet & Basics</span></h1>
+        <p>10 lessons</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 600px; margin: 0 auto;">
+        <a href="lesson-1.html" class="card" style="display: flex; justify-content: space-between; align-items: center;">
+            <span>📖 Lesson 1: 6 vowels (Ɛ ⱺ ᗑ Ɒ Ɉ Ʌ)</span>
+            <span id="lesson1-status" style="color: #b8956a;">⬚</span>
+        </a>
+        <a href="lesson-2.html" class="card" style="display: flex; justify-content: space-between;">
+            <span>📖 Lesson 2: 9 consonants (ꓘ Ⅎ ⅂ ꝰ Ɯ ꟻ ᴚ ⅋ ↀ)</span>
+            <span id="lesson2-status" style="color: #b8956a;">⬚</span>
+        </a>
+        <a href="lesson-3.html" class="card" style="display: flex; justify-content: space-between;">
+            <span>📖 Lesson 3: Remaining 8 consonants (Ꞁ Ꝺ Ꝛ Ȝ Ƿ Ꞃ ꟿ ⅁)</span>
+            <span id="lesson3-status" style="color: #b8956a;">⬚</span>
+        </a>
+        <a href="lesson-4.html" class="card" style="display: flex; justify-content: space-between;">
+            <span>📖 Lesson 4: Stroke order & writing T‑script</span>
+            <span id="lesson4-status" style="color: #b8956a;">⬚</span>
+        </a>
+        <a href="lesson-5.html" class="card" style="display: flex; justify-content: space-between;">
+            <span>📖 Lesson 5: Pronunciation drill</span>
+            <span id="lesson5-status" style="color: #b8956a;">⬚</span>
+        </a>
+        <a href="lesson-6.html" class="card" style="display: flex; justify-content: space-between;">
+            <span>📖 Lesson 6: First words — person, thing, water</span>
+            <span id="lesson6-status" style="color: #b8956a;">⬚</span>
+        </a>
+        <a href="lesson-7.html" class="card" style="display: flex; justify-content: space-between;">
+            <span>📖 Lesson 7: Greetings (ꟿƜ Ɉꟻꟿ)</span>
+            <span id="lesson7-status" style="color: #b8956a;">⬚</span>
+        </a>
+        <a href="lesson-8.html" class="card" style="display: flex; justify-content: space-between;">
+            <span>📖 Lesson 8: Introductions (Ɛ ꟿƜ)</span>
+            <span id="lesson8-status" style="color: #b8956a;">⬚</span>
+        </a>
+        <a href="lesson-9.html" class="card" style="display: flex; justify-content: space-between;">
+            <span>📖 Lesson 9: Numbers 1‑10 (ᗑꝚ, ᗑꝚꝚ, ᗑꟿꝚ...)</span>
+            <span id="lesson9-status" style="color: #b8956a;">⬚</span>
+        </a>
+        <a href="lesson-10.html" class="card" style="display: flex; justify-content: space-between;">
+            <span>📖 Lesson 10: Review & first phrases</span>
+            <span id="lesson10-status" style="color: #b8956a;">⬚</span>
+        </a>
+    </div>
+
+    <div style="text-align: center; margin: 40px 0;">
+        <a href="test.html" class="btn btn-primary">📝 Section Test →</a>
+    </div>
+</div>
+
+<footer>
+    <p>✦ Interhindgalian — bridge across 8 languages ✦</p>
+</footer>
+
+<script src="../../js/lang.js"></script>
+<script>
+    for (let i = 1; i <= 10; i++) {
+        const done = localStorage.getItem(`lesson1_${i}`);
+        const span = document.getElementById(`lesson${i}-status`);
+        if (done === 'true' && span) span.innerHTML = '✓';
+        else if (span) span.innerHTML = '⬚';
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 1 — 6 vowels</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <a href="index.html" class="logo">← <span data-t="back">Back</span></a>
+        <button class="lang-selector" onclick="window.location.href='../../choose.html'">🌐 <span data-t="choose_language">Interface language</span></button>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill" style="width: 10%;"></div></div>
+
+    <div class="content-card">
+        <h1>📖 Lesson 1: 6 vowels</h1>
+        <p>Interhindgalian has 6 vowels. Each makes one sound only.</p>
+
+        <table style="width: 100%; margin: 20px 0; border-collapse: collapse;">
+            <tr><th style="border: 1px solid #ddd; padding: 10px;">Symbol</th><th style="border: 1px solid #ddd; padding: 10px;">Sound (IPA)</th><th style="border: 1px solid #ddd; padding: 10px;">Like in</th></tr>
+            <tr><td style="border: 1px solid #ddd; padding: 10px;">Ɛ</td><td style="border: 1px solid #ddd; padding: 10px;">/ɛ/</td><td style="border: 1px solid #ddd; padding: 10px;">b<b>e</b>d</td></tr>
+            <tr><td style="border: 1px solid #ddd; padding: 10px;">ⱺ</td><td style="border: 1px solid #ddd; padding: 10px;">/o/</td><td style="border: 1px solid #ddd; padding: 10px;">g<b>o</b></td></tr>
+            <tr><td style="border: 1px solid #ddd; padding: 10px;">ᗑ</td><td style="border: 1px solid #ddd; padding: 10px;">/a/</td><td style="border: 1px solid #ddd; padding: 10px;">f<b>a</b>ther</td></tr>
+            <tr><td style="border: 1px solid #ddd; padding: 10px;">Ɒ</td><td style="border: 1px solid #ddd; padding: 10px;">/dz/</td><td style="border: 1px solid #ddd; padding: 10px;">ad<b>ds</b></td></tr>
+            <tr><td style="border: 1px solid #ddd; padding: 10px;">Ɉ</td><td style="border: 1px solid #ddd; padding: 10px;">/h/</td><td style="border: 1px solid #ddd; padding: 10px;"><b>h</b>at</td></tr>
+            <tr><td style="border: 1px solid #ddd; padding: 10px;">Ʌ</td><td style="border: 1px solid #ddd; padding: 10px;">/u/</td><td style="border: 1px solid #ddd; padding: 10px;">r<b>u</b>de</td></tr>
+        </table>
+
+        <div class="quiz-option" onclick="checkAnswer(this, 'Ɛ')">Which vowel sounds like "bed"?</div>
+        <div class="quiz-option" onclick="checkAnswer(this, 'ⱺ')">Which vowel sounds like "go"?</div>
+        <div class="quiz-option" onclick="checkAnswer(this, 'Ʌ')">Which vowel sounds like "rude"?</div>
+        <div id="quiz-feedback" style="margin-top: 16px; font-weight: bold;"></div>
+    </div>
+
+    <div class="lesson-nav">
+        <a href="index.html" class="btn btn-secondary"><span data-t="back">Back</span></a>
+        <a href="lesson-2.html" class="btn btn-primary" id="nextBtn" style="pointer-events: none; opacity: 0.5;"><span data-t="next">Next</span> →</a>
+    </div>
+</div>
+
+<script>
+    let lessonCompleted = localStorage.getItem('lesson1_1') === 'true';
+    let answersCorrect = 0;
+    const totalQuestions = 3;
+
+    function checkAnswer(element, expected) {
+        if (lessonCompleted) return;
+        const isCorrect = element.innerText.includes(expected);
+        if (isCorrect) {
+            element.style.background = "#b8956a20";
+            element.style.borderColor = "#b8956a";
+            answersCorrect++;
+            element.onclick = null;
+            element.style.pointerEvents = "none";
+            document.getElementById('quiz-feedback').innerText = "✓ Correct! " + (answersCorrect === totalQuestions ? "Lesson complete!" : `Keep going (${answersCorrect}/${totalQuestions})`);
+            if (answersCorrect === totalQuestions) {
+                localStorage.setItem('lesson1_1', 'true');
+                document.getElementById('nextBtn').style.pointerEvents = "auto";
+                document.getElementById('nextBtn').style.opacity = "1";
+                lessonCompleted = true;
+            }
+        } else {
+            document.getElementById('quiz-feedback').innerText = "✗ Try again";
+        }
+    }
+</script>
+</body>
+</html>

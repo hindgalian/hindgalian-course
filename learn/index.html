@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Interhindgalian — Sections</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <a href="../index.html" class="logo">🏺 Interhindgalian</a>
+        <button class="lang-selector" onclick="window.location.href='../choose.html'">🌐 <span data-t="choose_language">Interface language</span></button>
+    </div>
+
+    <div class="hero" style="padding: 40px 20px;">
+        <h1>📚 <span data-t="start_course">Start Course</span></h1>
+        <p>30 lessons · 3 sections · Quizzes</p>
+    </div>
+
+    <div class="grid-3">
+        <a href="section-1/index.html" class="card">
+            <h3>① <span data-t="sections.sec1">Alphabet & Basics</span></h3>
+            <p>23 letters · Pronunciation · Writing</p>
+            <div class="progress-bar" style="margin-top: 16px;"><div class="progress-fill" style="width: 0%;"></div></div>
+        </a>
+        <a href="section-2/index.html" class="card">
+            <h3>② <span data-t="sections.sec2">Verbs & Nouns</span></h3>
+            <p>15 verbs · 15 nouns · Core words</p>
+            <div class="progress-bar" style="margin-top: 16px;"><div class="progress-fill" style="width: 0%;"></div></div>
+        </a>
+        <a href="section-3/index.html" class="card">
+            <h3>③ <span data-t="sections.sec3">Sentences & Culture</span></h3>
+            <p>SVO · Questions · Talkbook</p>
+            <div class="progress-bar" style="margin-top: 16px;"><div class="progress-fill" style="width: 0%;"></div></div>
+        </a>
+    </div>
+</div>
+
+<footer>
+    <p>✦ Interhindgalian — bridge across 8 languages ✦</p>
+</footer>
+
+<script src="../js/lang.js"></script>
+<script>
+    // Load section progress from localStorage
+    for (let i = 1; i <= 3; i++) {
+        const completed = localStorage.getItem(`section${i}_completed`);
+        const fill = document.querySelector(`.card:nth-child(${i}) .progress-fill`);
+        if (completed === 'true' && fill) fill.style.width = '100%';
+    }
+</script>
+</body>
+</html>

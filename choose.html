@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose language — Interhindgalian</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <a href="index.html" class="logo">🏺 Interhindgalian</a>
+        <button class="lang-selector" onclick="window.location.href='choose.html'">🌐 <span data-t="choose_language">Interface language</span></button>
+    </div>
+
+    <div class="hero" style="padding: 40px 20px;">
+        <h1>🌍 <span data-t="choose_language">Interface language</span></h1>
+        <p data-t="wip">W.I.P. — Translations in progress</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; max-width: 800px; margin: 0 auto;">
+        <button class="btn btn-outline" onclick="setLangAndRedirect('en')">🇬🇧 English</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('ru')">🇷🇺 Русский</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('zh')">🇨🇳 中文</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('hi')">🇮🇳 हिन्दी</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('es')">🇪🇸 Español</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('fr')">🇫🇷 Français</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('ar')">🇸🇦 العربية</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('pt')">🇵🇹 Português</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('de')">🇩🇪 Deutsch</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('ja')">🇯🇵 日本語</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('ko')">🇰🇷 한국어</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('it')">🇮🇹 Italiano</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('tr')">🇹🇷 Türkçe</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('pl')">🇵🇱 Polski</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('uk')">🇺🇦 Українська</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('nl')">🇳🇱 Nederlands</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('sv')">🇸🇪 Svenska</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('el')">🇬🇷 Ελληνικά</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('he')">🇮🇱 עברית</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('th')">🇹🇭 ไทย</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('vi')">🇻🇳 Tiếng Việt</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('id')">🇮🇩 Bahasa Indonesia</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('bn')">🇧🇩 বাংলা</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('ur')">🇵🇰 اردو</button>
+        <button class="btn btn-outline" onclick="setLangAndRedirect('fa')">🇮🇷 فارسی</button>
+    </div>
+
+    <footer>
+        <p>✦ Interhindgalian — the bridge across 8 languages ✦</p>
+    </footer>
+</div>
+
+<script src="js/lang.js"></script>
+<script>
+    function setLangAndRedirect(lang) {
+        if (translations[lang]) {
+            localStorage.setItem("interlang", lang);
+            window.location.href = "index.html";
+        }
+    }
+</script>
+
+</body>
+</html>
